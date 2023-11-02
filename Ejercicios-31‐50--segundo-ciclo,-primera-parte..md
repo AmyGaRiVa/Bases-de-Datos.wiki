@@ -10,6 +10,8 @@
 
 `SELECT * FROM AutoPLSQL;`
 
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/7c34f1e6-edcd-4804-a17f-2a357735772e)
+
 
 **Muestra todos los datos de la tabla "AutoPLSQL".**
 
@@ -17,6 +19,7 @@
 
 `SELECT * FROM AlquilerPLSQL; `
 
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/d4f67257-1cc9-4ab2-994c-7751779ea55d)
 
 
 **Muestra todos los datos de la tabla "AlquilerPLSQL".**
@@ -25,34 +28,87 @@
 
 `SELECT c.nombre, a.marca, a.modelo FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente; `
 
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/e42aac58-338c-4d15-8000-ec2475be86ad)
+
+**La consulta no se puede realizar debido a que presenta un error. Este error es que en la tabla "ClientePLSQL" no esta la columna modelo. Por lo anterior debemos unir las tablas que si contengan la información que queremos, quedando nuestra consulta así:**
+
+`SELECT c.nombre, au.marca, au.modelo FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente JOIN AutoPLSQL au ON a.id_auto = au.id_auto;`
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/e4dbf83b-d1d3-4699-ae8f-2fda9684c2c2)
+
+**---**
+
+
 # 35:
 
 `SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto;`
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/68837ae0-ff74-4e17-bf01-a90ba020e2c8)
+
+**--**
 
 # 36:
 
 `SELECT * FROM AlquilerPLSQL WHERE id_cliente = 1; `
 
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/2266cff9-29f8-465d-b67f-41004b1f8bfc)
+
+**--**
+
 # 37:
 
 `SELECT * FROM AlquilerPLSQL WHERE id_auto = 1;`
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/973ce00a-a94a-4077-9aab-4bd9a4b8ce87)
+
+**--**
 
 # 38:
 
 `SELECT * FROM AlquilerPLSQL WHERE id_sucursal = 1;`
 
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/ba4770fb-52b9-43f7-b012-5960107fd943)
+
+**---**
+
+`SELECT a.* FROM AlquilerPLSQL a JOIN ReservaPLSQL r ON a.id_reserva = r.id_reserva WHERE r.id_sucursal = 1;`
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/f815e0fb-fe99-44d6-abce-e127f3bf2982)
+
+**-**
+
 # 39:
 
 `SELECT * FROM AlquilerPLSQL WHERE fecha_inicio = '2023-09-27'; `
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/a55bcc57-911d-4275-bd81-6deabc54acf6)
+
+**_-**
+
+`SELECT * FROM AlquilerPLSQL WHERE fecha_inicio = TO_DATE('2023-09-27', 'YYYY-MM-DD');`
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/8db4b3e5-e09a-4c83-b46a-d0bc619df12b)
+
+
 
 # 40:
 
 `SELECT COUNT(*) FROM AlquilerPLSQL;`
 
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/137e6c2c-677b-41da-8901-e7c66e665aca)
+
+**___**
+
 # 41:
 
-`SELECT c.nombre FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente JOIN SucursalPLSQL s ON a.id_sucursal = s.id_sucursal WHERE s.nombre = 'Sucursal Central';
-`
+`SELECT c.nombre FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente JOIN SucursalPLSQL s ON a.id_sucursal = s.id_sucursal WHERE s.nombre = 'Sucursal Central';`
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/a0692a17-2b6b-42e9-ac66-12ecdec42194)
+
+**__**
+
+``
+
 
 # 42:
 
@@ -61,12 +117,15 @@
 
 # 43:
 
-`JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHER al.id_cliente = 1 AND al.fecha_inicio = '2023-09-27';`
+`JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHERE al.id_cliente = 1 AND al.fecha_inicio = '2023-09-27';`
 
  
 # 44:
 
 `SELECT * FROM AlquilerPLSQL WHERE fecha_fin - fecha_inicio > 7;`
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/ae5cb768-cc5b-47c6-9e6b-087fa3fddc45)
+
 
 
 # 45:
