@@ -2,6 +2,7 @@
 
 `SELECT * FROM ClientePLSQL; `
 
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/bd8c2b17-37a0-4b92-8e70-3b07373cc0a8)
 
 **Muestra todos los datos de la tabla "ClientePLSQL".**
 
