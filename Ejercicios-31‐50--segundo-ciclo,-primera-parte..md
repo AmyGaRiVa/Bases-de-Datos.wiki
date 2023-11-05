@@ -107,30 +107,53 @@
 
 **__**
 
-``
+`SELECT c.nombre FROM ClientePLSQL c WHERE c.id_cliente IN (SELECT a.id_cliente FROM AlquilerPLSQL a JOIN ReservaPLSQL r ON a.id_reserva = r.id_reserva and a.id_cliente = r.id_cliente JOIN SucursalPLSQL s ON r.id_sucursal = s.id_sucursal WHERE s.nombre = 'Sucursal Central');`
 
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/11bd340b-b51d-46c2-afef-87f321bfd86e)
+
+**__**
 
 # 42:
 
 `SELECT a.marca, a.modelo FROM AutoPLSQL a`
 
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/ff1cb778-766a-4bc7-b400-3bc2124d12c1)
+
+**___**
 
 # 43:
 
 `JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHERE al.id_cliente = 1 AND al.fecha_inicio = '2023-09-27';`
 
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/af3bee0f-ebce-4e2c-8461-b56c63e6ee36)
+
+**--**
+
+`SELECT * FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHERE al.id_cliente = 1 AND al.fecha_inicio = TO_DATE('2023-09-27', 'YYYY-MM-DD');`
  
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/b5be0ec4-110b-4191-9529-c3f393076640)
+
+**__**
+
 # 44:
 
 `SELECT * FROM AlquilerPLSQL WHERE fecha_fin - fecha_inicio > 7;`
 
 ![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/ae5cb768-cc5b-47c6-9e6b-087fa3fddc45)
 
-
+**--**
 
 # 45:
 
 `SELECT c.nombre, COUNT(*) AS numero_alquileres FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente GROUP BY c.nombre ORDER BY numero_alquileres DESC LIMIT 1;`
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/8aa91e30-3f18-4f70-b650-1b7d92e09bd7)
+
+**--**
+
+`SELECT nombre, numero_alquileres FROM (SELECT c.nombre, COUNT(*) AS numero_alquileres FROM ClientePLSQL c  JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente GROUP BY c.nombre ORDER BY numero_alquileres DESC) WHERE ROWNUM = 1;`
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/0d881a30-030c-4e33-b012-c8a51ed8bd71)
 
 
 # 46:
