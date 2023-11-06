@@ -160,21 +160,62 @@
 
 `SELECT a.marca, a.modelo, COUNT(*) AS numero_alquileres FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto GROUP BY a.marca, a.modelo ORDER BY numero_alquileres DESC LIMIT 1;`
 
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/56562e61-6c01-4a18-ad3c-8380d3cc6560)
+
+**--**
+
+`SELECT marca, modelo, numero_alquileres FROM (SELECT a.marca, a.modelo, COUNT(*) AS numero_alquileres FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto GROUP BY a.marca, a.modelo ORDER BY numero_alquileres DESC) WHERE ROWNUM = 1;`
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/800d7082-bde2-4db3-8ef8-a9f75244f31d)
+
+**--**
 
 # 47:
 
 `SELECT s.nombre, COUNT(*) AS numero_alquileres FROM SucursalPLSQL s JOIN AlquilerPLSQL al ON s.id_sucursal = al.id_sucursal GROUP BY s.nombre ORDER BY numero_alquileres DESC LIMIT 1;`
 
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/a5ca8372-89f7-4d23-af0a-51f90c10c6de)
+
+**--**
+
+`WITH Subconsulta AS ( SELECT s.nombre, COUNT(*) AS numero_alquileres FROM SucursalPLSQL s JOIN ReservaPLSQL r ON s.id_sucursal = r.id_sucursal JOIN AlquilerPLSQL al ON r.id_reserva = al.id_reserva GROUP BY s.nombre ORDER BY numero_alquileres DESC) SELECT nombre, numero_alquileres FROM Subconsulta WHERE ROWNUM <= 1;`
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/4c58fd57-b340-4665-8df6-f126b6c696f3)
+
 # 48:
 
 `SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;`
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/3a982350-8357-4dbc-86d2-109062896f81)
+
+**--**
+
+`SELECT mes, numero_alquileres FROM ( SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY COUNT(*) DESC) WHERE ROWNUM = 1;`
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/8174d331-2433-405d-b632-c72f4a031104)
+
+**--**
 
 # 49:
 
 `SELECT EXTRACT(DAYOFWEEK FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;`
 
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/5b57e674-10a8-41e3-964e-7a080d5ba1c0)
+
+`SELECT TO_NUMBER(TO_CHAR(fecha_inicio, 'D')) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY TO_NUMBER(TO_CHAR(fecha_inicio, 'D')) ORDER BY numero_alquileres DESC FETCH FIRST 1 ROW ONLY;`
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/9deeb4ec-faa7-457f-9100-453a0dda00be)
+
 
 # 50:
 
-
 `SELECT * FROM AlquilerPLSQL ORDER BY precio DESC LIMIT 1;`
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/6c0627bf-a3bc-4acf-b377-932b8b4fc141)
+
+`SELECT * FROM ( SELECT * FROM AlquilerPLSQL ORDER BY precio DESC) WHERE ROWNUM = 1;`
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/bd692a15-f721-41f9-a801-8b57cf3d9c78)
+
+
+
