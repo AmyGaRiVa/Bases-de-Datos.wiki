@@ -48,7 +48,7 @@
 
 ![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/fc7d03c5-9dcd-4a3f-a5cf-854c7aac372b)
 
-**Nos muestra el error porque no se encuentra la columna 'modelo' en la tabla 'alquiler'. Para corregirlo debemos agregar la tabla que si contiene es columna, la consulta quedaría así: **
+**Nos muestra el error porque no se encuentra la columna 'modelo' en la tabla 'alquiler'. Para corregirlo debemos agregar la tabla que si contiene es columna, la consulta quedaría así:**
 
 `SELECT c.nombre, auto.marca, auto.modelo FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente JOIN AutoPLSQL auto ON a.id_auto = auto.id_auto WHERE c.direccion LIKE '%Bogotá%';`
 
@@ -70,7 +70,7 @@
 
 ![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/280654c4-7936-4e5c-a5d8-81121878d202)
 
-**Nos devuelve la información donde los registros de la tabla 'Alquiler' estén contenido en el conjunto del id 1,2 y 3 **
+**Nos devuelve la información donde los registros de la tabla 'Alquiler' estén contenido en el conjunto del id 1,2 y 3**
 
 # 58:
 
@@ -78,7 +78,7 @@
 
 ![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/1e181734-51d5-4bf3-8a64-ff396160b917)
 
-**A igual que e anterior busca la información de los registros que en la columna 'id_auto' tengan los números 1,2 y 3 **
+**A igual que e anterior busca la información de los registros que en la columna 'id_auto' tengan los números 1,2 y 3**
 
 # 59:
 
@@ -146,13 +146,13 @@
 
 ![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/f3d3a5fc-d40c-4712-97b0-5649e4c756ed)
 
-**El error que nos aparece, es porque en la consulta hay una función que ya no está disponible en Oracle, asi que para que la consulta funcione debemos modificarla de la siguiente manera: **
+**El error que nos aparece, es porque en la consulta hay una función que ya no está disponible en Oracle, asi que para que la consulta funcione debemos modificarla de la siguiente manera:**
 
 `SELECT c.nombre, COUNT(*) AS numero_alquileres FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente GROUP BY c.nombre ORDER BY numero_alquileres DESC FETCH FIRST 1 ROW ONLY;`
 
 ![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/582c4afa-dd04-42b5-ba99-945a12fac0d3)
 
-****
+**Nos permite ver el cliente con más alquileres realizados.**
 
 # 64:
 
@@ -168,7 +168,7 @@
 ![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/a3db7d66-5ed9-4ea3-8f49-e6e9f850ed8b)
 
 
-****
+**Con la consulta podemos ver la marca y modelo del auto que más ha sido alquilado.**
 
 # 65:
 
@@ -187,6 +187,8 @@
 ![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/fed29d6e-c4d1-4841-9ba6-bbc27d80db2e)
 
 
+**Nos muestra la sucursal con mayor número de alquileres.**
+
 # 66:
 
 
@@ -194,7 +196,7 @@
 
 ![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/97a62ae0-7eaf-4b6c-8f7e-b6814adf2728)
 
-****
+**No logramos obtener Los registros debido a que no existe actualmente la clausula 'limit' en oracle, al cambiarlo queda:**
 
 `SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY numero_alquileres DESC FETCH FIRST 1 ROW ONLY;`
 
@@ -202,7 +204,7 @@
 ![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/b27041c4-6a34-4b09-912b-ac68d7cddb04)
 
 
-****
+**La consulta nos permite ver el mes en el cual se han hecho mayor número de alquileres.**
 
 # 67:
 
@@ -210,13 +212,13 @@
 
 ![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/de7954d4-109a-441a-a01d-5cf7f27aaa82)
 
-****
+**La clausua 'Limit' no funciona en oracle. Consulta corregida:**
 
 `SELECT TO_CHAR(fecha_inicio, 'D') AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY TO_CHAR(fecha_inicio, 'D') ORDER BY numero_alquileres DESC FETCH FIRST 1 ROW ONLY;`
 
 ![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/889036fb-25e4-4a9e-8919-e295c6e3aa78)
 
-****
+**Podemos ver en que día de la semana se suelen hacer mayor números de alquileres.**
 
 # 68:
 
@@ -225,7 +227,7 @@
 ![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/f371d1a4-1408-4d1d-9746-a3d829434058)
 
 
-****
+**Se presenta el mismo error del punto anterior.**
 
 `SELECT * FROM AlquilerPLSQL ORDER BY precio DESC FETCH FIRST 1 ROW ONLY;`
 
@@ -233,29 +235,38 @@
 ![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/f7a1add4-1a6c-402a-8a71-eefa2a40bf57)
 
 
-****
+**De igual manera no logramos obtener resultados as se cambie la clausula 'LIMIT', lo anterior es debido a que no existe la columna 'Precio' en ninguna tabla.**
 
 # 69:
 
 `SELECT * FROM AlquilerPLSQL ORDER BY precio ASC LIMIT 1;`
 
+
 ![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/a3891baa-ff02-446d-ba05-d9f505e2484c)
 
-****
+
+**Se debe cambiar la función 'Limit', queda de la siguiente manera:**
+
 
 `SELECT * FROM AlquilerPLSQL ORDER BY precio ASC FETCH FIRST 1 ROW ONLY;`
 
+
 ![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/a60c11f5-1dba-4ca7-a56b-e1afa28b215b)
 
-****
+
+**Al igual que el punto anterior no hay columna 'precio' en ninguna de las tablas.**
+
 
 # 70:
 
 `SELECT * FROM ClientePLSQL WHERE nombre LIKE '%Juan%' AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30'; SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a WHERE precio < 10000 AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30';`
 
+
 ![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/2da2df08-0d60-4bb3-9e9d-6f22405b4d1e)
 
+
 **Como primer error hay dos consultas en la proporcionadas del taller, pero en cada consulta existe un error, con respecto al formato de la fecha y en la primer consulta el problema esta en la columna de 'fecha_inicio' debido a que no se encuentra en la tabla la cual se buscan los registros. Las consultas corregidas son las siguientes:**
+
 
 **Consulta 1**
 `SELECT c.* FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente WHERE c.nombre LIKE '%Juan%' AND a.fecha_inicio BETWEEN TO_DATE('2023-09-01', 'YYYY-MM-DD') AND TO_DATE('2023-09-30', 'YYYY-MM-DD');`
@@ -264,10 +275,15 @@
 ![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/a26e42ca-59e3-420a-b760-0ab33da52242)
 
 
+**Buscamos al cliente que se llame Juan y ademas haya hecho un alquiler en el mes de septiembre.**
 
 ** Consulta 2**
 
 `SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHERE a.precio < 10000 AND al.fecha_inicio BETWEEN TO_DATE('2023-09-01', 'YYYY-MM-DD') AND TO_DATE('2023-09-30', 'YYYY-MM-DD');`
 
+
+
 ![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/aa3be047-6dac-4cff-ab14-1cb8259b9a1c)
 
+
+**No existe columna precio en la cual se pueda revisar los regitros.**
