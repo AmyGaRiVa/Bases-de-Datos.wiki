@@ -192,23 +192,82 @@
 
 `SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1; `
 
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/97a62ae0-7eaf-4b6c-8f7e-b6814adf2728)
+
+****
+
+`SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY numero_alquileres DESC FETCH FIRST 1 ROW ONLY;`
+
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/b27041c4-6a34-4b09-912b-ac68d7cddb04)
+
+
+****
 
 # 67:
 
 `SELECT EXTRACT(DAYOFWEEK FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1; `
 
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/de7954d4-109a-441a-a01d-5cf7f27aaa82)
+
+****
+
+`SELECT TO_CHAR(fecha_inicio, 'D') AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY TO_CHAR(fecha_inicio, 'D') ORDER BY numero_alquileres DESC FETCH FIRST 1 ROW ONLY;`
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/889036fb-25e4-4a9e-8919-e295c6e3aa78)
+
+****
 
 # 68:
 
 `SELECT * FROM AlquilerPLSQL ORDER BY precio DESC LIMIT 1;`
 
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/f371d1a4-1408-4d1d-9746-a3d829434058)
+
+
+****
+
+`SELECT * FROM AlquilerPLSQL ORDER BY precio DESC FETCH FIRST 1 ROW ONLY;`
+
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/f7a1add4-1a6c-402a-8a71-eefa2a40bf57)
+
+
+****
 
 # 69:
 
 `SELECT * FROM AlquilerPLSQL ORDER BY precio ASC LIMIT 1;`
 
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/a3891baa-ff02-446d-ba05-d9f505e2484c)
+
+****
+
+`SELECT * FROM AlquilerPLSQL ORDER BY precio ASC FETCH FIRST 1 ROW ONLY;`
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/a60c11f5-1dba-4ca7-a56b-e1afa28b215b)
+
+****
 
 # 70:
 
 `SELECT * FROM ClientePLSQL WHERE nombre LIKE '%Juan%' AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30'; SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a WHERE precio < 10000 AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30';`
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/2da2df08-0d60-4bb3-9e9d-6f22405b4d1e)
+
+**Como primer error hay dos consultas en la proporcionadas del taller, pero en cada consulta existe un error, con respecto al formato de la fecha y en la primer consulta el problema esta en la columna de 'fecha_inicio' debido a que no se encuentra en la tabla la cual se buscan los registros. Las consultas corregidas son las siguientes:**
+
+**Consulta 1**
+`SELECT c.* FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente WHERE c.nombre LIKE '%Juan%' AND a.fecha_inicio BETWEEN TO_DATE('2023-09-01', 'YYYY-MM-DD') AND TO_DATE('2023-09-30', 'YYYY-MM-DD');`
+
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/a26e42ca-59e3-420a-b760-0ab33da52242)
+
+
+
+** Consulta 2**
+
+`SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHERE a.precio < 10000 AND al.fecha_inicio BETWEEN TO_DATE('2023-09-01', 'YYYY-MM-DD') AND TO_DATE('2023-09-30', 'YYYY-MM-DD');`
+
+![image](https://github.com/AmyGaRiVa/Bases-de-Datos/assets/98552946/aa3be047-6dac-4cff-ab14-1cb8259b9a1c)
 
